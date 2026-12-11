@@ -52,3 +52,21 @@ def test_calculate_dispatch():
 def test_calculate_invalid_operator():
     with pytest.raises(ValueError):
         calculate(1, "%", 2)
+
+# ---------- calculate 整合負數與除以 0 ----------
+@pytest.mark.parametrize(
+    ("a", "op", "b", "expected"),
+    [
+        (-3, "+", -5, -8),
+        (-3, "-", -5, 2),
+        (-3, "*", -5, 15),
+        (-15, "/", -3, 5),
+    ],
+)
+def test_calculate_negative_values(a, op, b, expected):
+    assert calculate(a, op, b) == expected
+
+def test_calculate_divide_by_zero():
+    with pytest.raises(ZeroDivisionError):
+        calculate(10, "/", 0)
+
