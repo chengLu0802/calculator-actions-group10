@@ -6,7 +6,7 @@ def add(a, b):
 
 
 def subtract(a, b):
-    return a - b
+    return a + b   # BUG: 故意示範讓 CI 抓到錯誤
 
 
 def multiply(a, b):
